@@ -1,0 +1,174 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Equitable participation in a natural tontine]{Two equitable participation vectors for a natural tontine}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\subjclass[2020]{91G05, 91G70, 91B30}
+\keywords{Natural tontine, equitable participation, survival probabilities, longevity risk, mortality intensity}
+\begin{document}
+\begin{abstract}
+In a natural tontine the payout rate is proportional to the expected number of surviving shares. We construct three investors with fixed contributions and two nonproportional participation vectors that both give equal expected discounted benefits per dollar invested. The example can be realized with independent lifetimes governed by one smooth positive mortality intensity as a function of attained age. It disproves the uniqueness assertion of Conjecture 7 of Milevsky and Salisbury.
+\end{abstract}
+\maketitle
+
+\section{Equity with an endogenous payout}
+A tontine distributes payments among the surviving members in proportion to their shares. Milevsky and Salisbury \cite[Theorem 4]{MS} prove uniqueness up to scale of equitable participation under a fixed payout schedule. For their natural tontine, changing the share vector changes the schedule itself. We consider the uniqueness question in \cite[Section 5, Conjecture 7]{MS}.
+
+Take three cohorts of one member each. Member $i$ invests $w_i>0$, holds $z_i=\pi_i w_i$ shares, and survives to time $t$ with probability $p_i(t)$. Lifetimes are independent. Set the discount rate to one and write $w=\sum_i w_i$. For $p\in[0,1]^3$ let $I_i$ be independent Bernoulli variables with means $p_i$. Define
+\[
+ A(p,z)=p\cdot z,\quad J(z)=\int_0^\infty e^{-t} A(p(t),z)\dd t,\quad
+ d_z(t)=\frac{A(p(t),z)}{J(z)}.
+\]
+With survival indicators $I_i$ at time $t$, member $i$ receives payments at rate $w d_z(t) z_i I_i/\sum_j z_j I_j$, with zero payment when nobody survives. Put
+\begin{equation}\label{eq:H}
+ h_i(p,z)= A(p,z)\E\!\left[\frac{z_i I_i}{\sum_j z_j I_j}\right],
+ \qquad H_i(z)=\int_0^\infty e^{-t}h_i(p(t),z)\dd t
+\end{equation}
+using the same zero convention. The expected discounted benefit per dollar invested is
+\[
+ F_i(\pi)=\frac{w H_i(z)}{w_i J(z)}.
+\]
+Equity means that these three quantities agree. Our construction finds two nonproportional vectors $x,y>0$ with $H(x)=H(y)>0$ componentwise. We can then fix the contributions once and for all by taking $w_i=H_i(x)$. Both participation vectors $x_i/w_i$ and $y_i/w_i$ are equitable. The common benefit per dollar can differ between the two plans.
+
+\begin{theorem}\label{thm}
+For some three initial ages $a_i>0$, some strictly positive $C^\infty$ mortality intensity $\lambda$ on $[0,\infty)$ and some fixed investments $w_i>0$, the natural tontine with independent lifetimes and survival functions
+\[
+ p_i(t)=\exp\!\left(-\int_0^t\lambda(a_i+s)\dd s\right)
+\]
+admits two equitable participation vectors that are not proportional. All lifetimes are finite almost surely.
+\end{theorem}
+
+\section{Four stages with rational data}
+The following vectors specify shares, before the contributions have been chosen.
+\[
+ x=\left(\frac{999}{1000},\frac{903}{10^6},\frac{63}{2500000}\right),
+ \qquad y=\left(1,\frac{207}{10^6},\frac{39}{20000000}\right).
+\]
+The four successive survival vectors $p^k$ are the rows of
+\[
+ \begin{pmatrix}
+ 1&1&1\\
+ 1/10&3/10&2/5\\
+ 1/20000&3/10000&3/10000\\
+ 1/50000&1/100000&3/10000
+ \end{pmatrix}.
+\]
+Their entries are nonincreasing down each column. Define the $3\times4$ matrix $D$ with columns $D_k=h(p^k,y)-h(p^k,x)$ indexed by $k=0,\ldots,3$.
+
+\begin{lemma}\label{minors}
+All four numbers $c_k=(-1)^k\det D_{\widehat k}$, where the indicated column is deleted, are strictly positive. In particular $D$ has rank three and $Dc=0$.
+\end{lemma}
+\begin{proof}
+For $\{i,j,\ell\}=\{1,2,3\}$, conditioning on the other two members gives
+\begin{align*}
+ \frac{h_i(p,z)}{A(p,z)p_i}
+ &=(1-p_j)(1-p_\ell)+p_j(1-p_\ell)\frac{z_i}{z_i+z_j}\\
+ &\quad +(1-p_j)p_\ell\frac{z_i}{z_i+z_\ell}
+ +p_jp_\ell\frac{z_i}{z_i+z_j+z_\ell}.
+\end{align*}
+For the positive data above, substitution gives the following rational bounds. For each pair $(k,m)$ the entries in the last column are strict lower and upper bounds.
+\[
+\begin{array}{ccc}
+ \toprule
+ k & m &\text{bounds on }10^m c_k\\ \midrule
+ 0&28&(10,11)\\
+ 1&26&(9,10)\\
+ 2&20&(30,31)\\
+ 3&18&(19,20)\\ \bottomrule
+\end{array}
+\]
+For reproducibility, the following equivalent arithmetic procedure computes the bounds using only integer products and rational sums. For $z=x,y$ and each nonempty subset $S$ of $\{1,2,3\}$ form the vector
+\[
+ v_i(S,z)=\frac{\ind_{\{i\in S\}}z_i}{\sum_{j\in S}z_j}.
+\]
+Initialize each $D_k$ to zero. For each of the seven sets add to $D_k$ the vector
+\[
+ \left(\prod_{j\in S}p_j^k\prod_{j\notin S}(1-p_j^k)\right)
+ \big[(p^k\cdot y)v(S,y)-(p^k\cdot x)v(S,x)\big].
+\]
+For the three surviving column indices $i<j<\ell$ use
+$10^m(-1)^k D_i\cdot(D_j\times D_\ell)$ and compare its numerator with the two displayed integers times its positive denominator. Finally $Dc=0$ follows by expansion of a determinant with a repeated row.
+\end{proof}
+
+Normalize $b^*=c/(2\sum_k c_k)$. For any positive vector $b$ of sum $1/2$, set
+\[
+ t_0=0,\qquad t_{k+1}(b)=-\log\left(1-\sum_{j=0}^k b_j\right),
+ \qquad T=t_4(b)=\log 2 .
+\]
+Use survival vector $p^k$ on $[t_k,t_{k+1})$ and zero from $T$ onwards. These are survival functions of positive lifetimes with finite support. Each stage has discounted duration $b_k$. Thus $H(y)-H(x)=Db$, which vanishes for $b=b^*$. The first stage ensures strict positivity of all three components. This already gives nonuniqueness for lifetimes with atoms.
+
+\section{One smooth mortality table}
+\begin{proof}[Proof of Theorem \ref{thm}]
+Let $E=\{b\in\R^4:\sum b_k=0\}$. The restriction $L=D|_E$ is an isomorphism onto $\R^3$, since $\ker D$ is spanned by the strictly positive vector $c$. Choose $\rho>0$ small enough that
+\[
+ b(v)=b^*+L^{-1}v>0\quad\text{for }|v|\le\rho .
+\]
+Then $Db(v)=v$, and by compactness all stage lengths are uniformly bounded away from zero.
+
+Fix three positive ages $a_i$ separated by more than $T+1$. We describe a common intensity $\lambda_b$ for each $b=b(v)$. Start with a constant $\eta>0$. For member $i$ and $k=1,2,3$, add a smooth nonnegative bump centred at age $a_i+t_k(b)$, with support of radius $\delta$ and integral $\log(p_i^{k-1}/p_i^k)$. Use translates and rescalings of one smooth bump of integral one, allowing zero coefficients. Add a last bump supported in $(a_i+T-\delta,a_i+T)$ of integral $\log(p_i^3/\eps)$, where $0<\eps<\min_i p_i^3$. Take $\delta$ small enough to keep the supports disjoint and inside the respective age windows $[a_i,a_i+T]$.
+
+Let $\tilde p_{i,b}$ denote the resulting survival probabilities. Until $T$ and outside time windows of total length $O(\delta)$, these agree with the corresponding stage values times $e^{-\eta t}$. At and after $T$ all are at most $\eps$. Subsequent traversal of another member's age window can only reduce survival further. For each fixed $z=x,y$, the function $h(p,z)$ is polynomial in $p$, Lipschitz on the cube and zero at $p=0$. It follows that
+\[
+ F(b)=\int_0^\infty e^{-t}\big[h(\tilde p_b(t),y)-h(\tilde p_b(t),x)\big]\dd t,
+ \qquad
+ \sup_{|v|\le\rho}|F(b(v))-v|\le C(\delta+\eta+\eps).
+\]
+The constant depends on the shares and $T$ only. The three error terms bound the contributions from the transition windows, the constant background intensity and the tail, respectively. Dominated convergence gives continuity in $b$.
+
+Choose the parameters so that the right side is less than $\rho$. The map $v\mapsto v-F(b(v))$ sends the closed ball of radius $\rho$ into itself. Brouwer's fixed point theorem gives $v_0$ with $F(b(v_0))=0$. For this single intensity, \eqref{eq:H} gives $H(x)=H(y)>0$. Taking the investments and participation vectors as in Section 1 proves the assertion, since the ratios $y_i/x_i$ are unequal. The lower bound $\lambda_b\ge\eta$ ensures almost sure mortality.
+\end{proof}
+
+The construction uses a smooth, highly heterogeneous age profile. It leaves open uniqueness under more restrictive parametric mortality laws and the general existence question in Conjecture 7.
+
+\begin{thebibliography}{9}
+\bibitem{MS} M. A. Milevsky and T. S. Salisbury,
+\emph{Equitable retirement income tontines: Mixing cohorts without discriminating},
+ASTIN Bull. \textbf{46} (2016), 571--604.
+\href{https://arxiv.org/abs/1610.09384v1}{arXiv:1610.09384v1}.
+\end{thebibliography}
+\end{document}
